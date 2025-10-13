@@ -3,30 +3,605 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jehovah Jireh Mission Empowered (JJME)</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Jehovah Jireh Mission Empowered (JJME) - Supporting Orphanages in Africa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary: #2c5aa0;
+      --secondary: #e63946;
+      --accent: #f4a261;
+      --light: #f8f9fa;
+      --dark: #343a40;
+      --success: #2a9d8f;
+      --text: #333333;
+      --text-light: #6c757d;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: #fff;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-light {
+      background-color: var(--light);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background: #c1121f;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #1d4a8a;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .logo-text {
+      margin-left: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .navbar a:not(.btn-donate):hover {
+      color: var(--primary);
+    }
+
+    .navbar a:not(.btn-donate)::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .navbar a:not(.btn-donate):hover::after {
+      width: 100%;
+    }
+
+    .btn-donate {
+      background: var(--secondary);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-donate:hover {
+      background: #c1121f;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero .btn {
+      font-size: 1.1rem;
+      padding: 15px 40px;
+    }
+
+    /* About Section */
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-image {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      transition: var(--transition);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Mission Section */
+    .mission-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .mission-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .mission-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .mission-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.1);
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    .project-content h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-member {
+      text-align: center;
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .team-member:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+      border: 5px solid var(--light);
+    }
+
+    .team-member h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .team-member p {
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* Get Involved Section */
+    .involve-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .involve-option {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .involve-option:hover {
+      transform: translateY(-5px);
+    }
+
+    .involve-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* Donate Section */
+    .donate-content {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .donate-options {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .navbar.active {
+        left: 0;
+      }
+
+      .navbar a {
+        margin: 0.8rem 0;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- Header -->
   <header>
-    <div class="logo">
-      <img src="logo.png" alt="JJME Logo">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="logo.png" alt="JJME Logo">
+        <div class="logo-text">JJME</div>
+      </div>
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <nav class="navbar">
+        <a href="#about">About Us</a>
+        <a href="#mission">Mission</a>
+        <a href="#projects">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#involved">Get Involved</a>
+        <a href="#contact">Contact</a>
+        <a href="#donate" class="btn-donate">Donate</a>
+      </nav>
     </div>
-    <nav class="navbar">
-      <a href="#about">About Us</a>
-      <a href="#mission">Mission</a>
-      <a href="#projects">Special Projects</a>
-      <a href="#involved">Get Involved</a>
-      <a href="#team">Team</a>
-      <a href="#resources">Resources</a>
-      <a href="#contact">Contact</a>
-      <a href="#donate" class="btn-donate">Donate</a>
-    </nav>
   </header>
 
   <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-text">
+  <section class="hero">
+    <div class="hero-content">
       <h1>Jehovah Jireh Mission Empowered</h1>
       <p>Supporting orphanages in Africa with nutrition, education, and hope.</p>
       <a href="#donate" class="btn">Donate Now</a>
@@ -35,110 +610,311 @@
 
   <!-- About -->
   <section id="about" class="section">
-    <h2>About Us</h2>
-    <p>
-      JJME is a non-profit organization dedicated to aiding orphanages in Africa, 
-      with a focus on Togo. We raise funds and provide nutritional and educational 
-      resources to orphans, helping them grow in health, knowledge, and faith.
-    </p>
+    <div class="container">
+      <h2>About Us</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            JJME is a non-profit organization dedicated to aiding orphanages in Africa, 
+            with a focus on Togo. We raise funds and provide nutritional and educational 
+            resources to orphans, helping them grow in health, knowledge, and faith.
+          </p>
+          <p>
+            Our work is driven by compassion and a commitment to making a tangible difference 
+            in the lives of vulnerable children. Through partnerships with local communities 
+            and dedicated volunteers, we create sustainable programs that empower children 
+            for a brighter future.
+          </p>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Children in Africa">
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- Mission / Motto -->
-  <section id="mission" class="section">
-    <h2>Our Mission & Vision</h2>
-    <p>
-      Embracing a profound sense of purpose, Jehovah Jireh Mission Empowered stands 
-      as a passionate advocate for the well-being of children in the vibrant heart of West Africa, Togo.  
-    </p>
-    <p>
-      <strong>📚 Educational Empowerment:</strong> We secure academic sponsorships within the United States 
-      for children whose access to quality education is limited.  
-    </p>
-    <p>
-      <strong>🤝 Compassionate Support:</strong> We provide essential aid to orphanages in southern Togo, 
-      including nutrition, clothing, and vital necessities.  
-    </p>
-    <p>
-      Together, let’s light the path toward a brighter tomorrow. 🌱💖
-    </p>
+  <!-- Mission / Vision -->
+  <section id="mission" class="section section-light">
+    <div class="container">
+      <h2>Our Mission & Vision</h2>
+      <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">
+        Embracing a profound sense of purpose, Jehovah Jireh Mission Empowered stands 
+        as a passionate advocate for the well-being of children in the vibrant heart of West Africa, Togo.
+      </p>
+      <div class="mission-cards">
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>Educational Empowerment</h3>
+          <p>We secure academic sponsorships within the United States for children whose access to quality education is limited.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Compassionate Support</h3>
+          <p>We provide essential aid to orphanages in southern Togo, including nutrition, clothing, and vital necessities.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-hands-helping"></i>
+          </div>
+          <h3>Community Building</h3>
+          <p>Together, let's light the path toward a brighter tomorrow for children in need across Togo.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Special Projects -->
   <section id="projects" class="section">
-    <h2>Special Projects</h2>
-    <ul>
-      <li>Educational sponsorship programs</li>
-      <li>Nutrition and health initiatives</li>
-      <li>Community fundraising events</li>
-    </ul>
+    <div class="container">
+      <h2>Special Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Education">
+          </div>
+          <div class="project-content">
+            <h3>Educational Sponsorship</h3>
+            <p>Providing scholarships and educational materials to ensure children have access to quality learning opportunities.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Nutrition">
+          </div>
+          <div class="project-content">
+            <h3>Nutrition & Health</h3>
+            <p>Implementing sustainable nutrition programs and healthcare initiatives for orphanages in Togo.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Community">
+          </div>
+          <div class="project-content">
+            <h3>Community Events</h3>
+            <p>Organizing fundraising events and awareness campaigns to support our mission and engage communities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="section section-light">
+    <div class="container">
+      <h2>Our Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="beck.png" alt="Rebecca Bowermanbozzart">
+          <h3>Rebecca Bowermanbozzart</h3>
+          <p>Chair (US)</p>
+        </div>
+        <div class="team-member">
+          <img src="saidi.png" alt="Saidi Alabi">
+          <h3>Saidi Alabi</h3>
+          <p>Vice Chair (US)</p>
+        </div>
+        <div class="team-member">
+          <img src="kelli.png" alt="Kelli Alabi">
+          <h3>Kelli Alabi</h3>
+          <p>Secretary (US)</p>
+        </div>
+        <!-- Add more Togo team members here -->
+      </div>
+    </div>
   </section>
 
   <!-- Get Involved -->
   <section id="involved" class="section">
-    <h2>Get Involved</h2>
-    <p>
-      Your support makes a difference! You can get involved by volunteering, 
-      donating, or helping raise awareness through community outreach.
-    </p>
-    <a href="#donate" class="btn">Support Our Mission</a>
-  </section>
-
-  <!-- Team -->
-  <section id="team" class="section team">
-    <h2>Our Team</h2>
-
-    <div class="team-grid">
-      <div class="team-member">
-        <img src="beck.png" alt="Rebecca Bowermanbozzart">
-        <h3>Rebecca Bowermanbozzart</h3>
-        <p>Chair (US)</p>
+    <div class="container">
+      <h2>Get Involved</h2>
+      <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">
+        Your support makes a difference! There are multiple ways you can contribute to our mission and help transform the lives of children in Togo.
+      </p>
+      <div class="involve-options">
+        <div class="involve-option">
+          <div class="involve-icon">
+            <i class="fas fa-hand-holding-usd"></i>
+          </div>
+          <h3>Donate</h3>
+          <p>Financial contributions help us provide essential resources to orphanages.</p>
+          <a href="#donate" class="btn" style="margin-top: 1rem;">Donate Now</a>
+        </div>
+        <div class="involve-option">
+          <div class="involve-icon">
+            <i class="fas fa-hands-helping"></i>
+          </div>
+          <h3>Volunteer</h3>
+          <p>Join our team of dedicated volunteers making a difference in children's lives.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top: 1rem;">Contact Us</a>
+        </div>
+        <div class="involve-option">
+          <div class="involve-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h3>Spread the Word</h3>
+          <p>Help raise awareness by sharing our mission with your community and network.</p>
+          <div class="social-links" style="justify-content: center; margin-top: 1rem;">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
       </div>
-      <div class="team-member">
-        <img src="saidi.png" alt="Saidi Alabi">
-        <h3>Saidi Alabi</h3>
-        <p>Vice Chair (US)</p>
-      </div>
-      <div class="team-member">
-        <img src="kelli.png" alt="Down DeShazo">
-        <h3>Kelli Alabi</h3>
-        <p>Secretary (US)</p>
-      </div>
-      <!-- Add more Togo team members here -->
     </div>
   </section>
 
-  <!-- What We Do -->
-  <section id="whatwedo" class="section">
-    <h2>What We Do</h2>
-    <p>We empower children through education, provide nutrition, and support orphanages in Togo.</p>
-  </section>
-
-  <!-- Resources -->
-  <section id="resources" class="section">
-    <h2>Resources</h2>
-    <p>Explore helpful information about child welfare, education, and global mission initiatives.</p>
-  </section>
-
   <!-- Contact -->
-  <section id="contact" class="section">
-    <h2>Contact Us</h2>
-    <p>Email: <a href="mailto:chair@mission-empowered.org">chair@mission-empowered.org</a></p>
-    <p>
-      <a href="https://www.facebook.com/JehovahJirehMissionTogo" target="_blank">Facebook</a> | 
-      <a href="mailto:chair@mission-empowered.org">Email</a>
-    </p>
+  <section id="contact" class="section section-light">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:chair@mission-empowered.org">chair@mission-empowered.org</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h3>Location</h3>
+              <p>Based in the United States, serving orphanages in Togo, West Africa</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-share-alt"></i>
+            </div>
+            <div>
+              <h3>Follow Us</h3>
+              <div class="social-links">
+                <a href="https://www.facebook.com/JehovahJirehMissionTogo" target="_blank" class="social-link">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Send us a Message</h3>
+          <form id="contactForm">
+            <div style="margin-bottom: 1rem;">
+              <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <input type="email" placeholder="Your Email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <textarea placeholder="Your Message" rows="5" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Donate -->
-  <section id="donate" class="section donate">
-    <h2>Donate</h2>
-    <p>Your generosity fuels our mission. Every contribution helps us provide food, education, and care for orphans in Togo.</p>
-    <a href="https://www.paypal.com/donate" target="_blank" class="btn">Give via PayPal</a>
+  <section id="donate" class="section">
+    <div class="container">
+      <div class="donate-content">
+        <h2>Support Our Mission</h2>
+        <p>Your generosity fuels our mission. Every contribution helps us provide food, education, and care for orphans in Togo.</p>
+        <div class="donate-options">
+          <a href="https://www.paypal.com/donate" target="_blank" class="btn">Give via PayPal</a>
+          <a href="#contact" class="btn btn-primary">Other Ways to Give</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2025 Jehovah Jireh Mission Empowered (JJME). All rights reserved.</p>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Jehovah Jireh Mission Empowered</h3>
+          <p>Supporting orphanages in Africa with nutrition, education, and hope.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#mission">Our Mission</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#team">Our Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Get Involved</h3>
+          <ul class="footer-links">
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#involved">Volunteer</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:chair@mission-empowered.org">chair@mission-empowered.org</a></li>
+            <li>
+              <div class="social-links">
+                <a href="https://www.facebook.com/JehovahJirehMissionTogo" target="_blank" class="social-link">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Jehovah Jireh Mission Empowered (JJME). All rights reserved.</p>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.navbar').classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.navbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.navbar').classList.remove('active');
+      });
+    });
+
+    // Simple form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      this.reset();
+    });
+  </script>
 </body>
 </html>
